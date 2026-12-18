@@ -100,7 +100,11 @@
   $('morePhotos').addEventListener('click',()=>$('portraitOpen').click());
   document.querySelectorAll('.sample-open:not(#studioOpen)').forEach(b=>b.addEventListener('click',()=>openImage(b.dataset.photo,b.querySelector('img').alt)));
   document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close());d.addEventListener('click',event=>{if(event.target!==d)return;const r=d.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close('cancel');});});
-  $('eventOpen').addEventListener('click',()=>$('eventDialog').showModal());
+  $('eventOpen').addEventListener('click',()=>{
+    const link = document.querySelector('#eventDialog > a');
+    const target = link && !link.hidden && link.protocol === 'https:' && !link.pathname.includes('school-festival-roster-arena-preview') ? link.href : 'https://order.ephemereffxiv.com/';
+    window.location.assign(target);
+  });
   $('copyAddress').addEventListener('click',async()=>{const address=[document.querySelector('.visit-letter>p').innerText,document.querySelector('.visit-letter h2').innerText].join(' ').replace(/\s+/g,' ').trim();try{await navigator.clipboard.writeText(address);toast('地址已複製');window.CafeMotion?.addressCopied();}catch{prompt('請複製以下地址：',address);}});
   async function route() {
     const aliases={top:'home',staff:'members',service:'menu-photo',polaroids:'menu-photo',location:'visit',reservation:'visit'};const hash=aliases[location.hash.slice(1)]||location.hash.slice(1);const page=hash==='menu-studio'?'studio':hash.startsWith('menu-')?'menu':['home','members','menu','visit','rules','guestbook','studio','about'].includes(hash)?(hash==='about'?'home':hash):'home';
